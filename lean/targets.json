@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-215747-8A2B-EigenvalueSupportInRegularGraphsWithFourEigenvalues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(\\Gamma=(V,E)\\) be a finite simple undirected \\(k\\)-regular graph with exactly four distinct adjacency eigenvalues. Let \\(A\\) be its adjacency matrix and \\(P=A/k\\) its discriminant. Does every vertex \\(x\\in V\\) have full eigenvalue support, that is, does \\(\\Theta_P(e_x)=\\sigma(P)\\) hold for every \\(x\\in V\\)?",
+          "title": "Eigenvalue support in regular graphs with four distinct eigenvalues",
+          "value": "The question asks when each vertex detects the entire spectrum of the normalized adjacency matrix. Under the stated scope, the disjoint union of a triangle and a six-cycle gives a negative answer. In the connected case, walk regularity gives full support."
+        },
+        "zh": {
+          "statement": "设 \\(\\Gamma=(V,E)\\) 是一个有限简单无向 \\(k\\) 正则图，且恰有四个不同的邻接特征值。记 \\(A\\) 为其邻接矩阵，\\(P=A/k\\) 为其判别矩阵。每个顶点 \\(x\\in V\\) 是否都有满特征值支撑，即对所有 \\(x\\in V\\) 是否均有 \\(\\Theta_P(e_x)=\\sigma(P)\\)？",
+          "title": "恰有四个不同特征值的正则图的顶点特征值支撑",
+          "value": "本题考察每个顶点能否探测归一化邻接矩阵的全部谱。按原题范围，三环和六环的不交并给出否定答案。连通情形下，游走正则性给出满支撑。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sho Kubota",
+          "Hiroto Sekido",
+          "Harunobu Yata",
+          "Kiyoto Yoshino"
+        ],
+        "locator": "Question Four dot Eight on page thirteen in version two of Strongly regular and strongly walk-regular graphs that admit perfect state transfer.",
+        "path": "README.md",
+        "prior_credit": "Kubota, Sekido, Yata, and Yoshino posed the question. The walk regularity used for the connected case comes from Section Three of E. R. van Dam's Regular graphs with four eigenvalues, as cited in Section Five of their paper.",
+        "revision": "2c0d5aa238e93b127c14ae567ff91d067c8f2f2b",
+        "sha256": "31adee62a4ef2bae5598b28cc87b9223231b5b1c7187dadd49fa8e80ffc73c6a"
+      },
+      "state": "preparing",
+      "target_digest": "1ac0c59141fb66339d939268a078713c12e0d437e39fd077b0c05c9e01302425"
+    }
+  }
 }
