@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(\\Gamma=(V,E)\\) be a finite simple undirected \\(k\\)-regular graph with exactly four distinct adjacency eigenvalues.",
+      "id": "finite-simple-undirected-graph",
+      "lean_fragment": "∀ (n k : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The degree \\(k\\) is positive, as a graph of degree zero cannot have four distinct adjacency eigenvalues. The graph may be disconnected.",
+      "id": "positive-regular-degree",
+      "lean_fragment": "0 < k → G.IsRegularOfDegree k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(A\\) be its adjacency matrix and \\(P=A/k\\) its discriminant.",
+      "id": "adjacency-and-discriminant",
+      "lean_fragment": "let A := G.adjMatrix ℝ\n    let P : Matrix (Fin n) (Fin n) ℝ := (k : ℝ)⁻¹ • A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(\\Gamma=(V,E)\\) be a finite simple undirected \\(k\\)-regular graph with exactly four distinct adjacency eigenvalues.",
+      "id": "distinct-adjacency-eigenvalues",
+      "lean_fragment": "let isEigenvector (M : Matrix (Fin n) (Fin n) ℝ)\n        (eigenvalue : ℝ) (vector : Fin n → ℝ) : Prop :=\n      vector ≠ 0 ∧ M.mulVec vector = eigenvalue • vector\n    let eigenvalues (M : Matrix (Fin n) (Fin n) ℝ) : Set ℝ :=\n      {eigenvalue | ∃ vector : Fin n → ℝ, isEigenvector M eigenvalue vector}\n    0 < k → G.IsRegularOfDegree k → (eigenvalues A).ncard = 4 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(x\\in V\\), \\(e_x\\) is the coordinate unit vector at \\(x\\). The set \\(\\sigma(P)\\) contains the distinct eigenvalues of \\(P\\), with multiplicities ignored. For each \\(\\lambda\\in\\sigma(P)\\), let \\(E_\\lambda\\) be the orthogonal projection onto its eigenspace. The support is \\(\\Theta_P(e_x)=\\{\\lambda\\in\\sigma(P)\\mid E_\\lambda e_x\\ne 0\\}\\).",
+      "id": "vertex-eigenvalue-support",
+      "lean_fragment": "∀ x : Fin n,\n        {eigenvalue : ℝ | ∃ vector : Fin n → ℝ,\n          isEigenvector P eigenvalue vector ∧ vector x ≠ 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every vertex \\(x\\in V\\) have full eigenvalue support, that is, does \\(\\Theta_P(e_x)=\\sigma(P)\\) hold for every \\(x\\in V\\)?",
+      "id": "full-support-at-every-vertex",
+      "lean_fragment": "∀ x : Fin n,\n        {eigenvalue : ℝ | ∃ vector : Fin n → ℝ,\n          isEigenvector P eigenvalue vector ∧ vector x ≠ 0} = eigenvalues P",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2c0d5aa238e93b127c14ae567ff91d067c8f2f2b",
+  "reading": {
+    "en": {
+      "contribution": "The formal target represents the finite graph by a natural number of vertices and expresses support through eigenvectors with a nonzero coordinate at the chosen vertex. It asks whether full support holds at every vertex and retains the disconnected graphs allowed by the source wording.",
+      "credit": "Sho Kubota, Hiroto Sekido, Harunobu Yata, and Kiyoto Yoshino posed Question Four dot Eight on page thirteen of the February third, twenty twenty-six revision. For the connected case, Section Five cites the walk regularity result in Section Three of E. R. van Dam’s Regular graphs with four eigenvalues.",
+      "motivation": "Eigenvalue support records which parts of a graph spectrum are visible from a single vertex. In the paper, full support lets a vertexwise spectral condition from perfect state transfer be applied to the whole discriminant spectrum. The question asks how far this property extends among regular graphs with four distinct adjacency eigenvalues.",
+      "statement": "Let \\(\\Gamma=(V,E)\\) be a finite simple undirected \\(k\\)-regular graph with exactly four distinct adjacency eigenvalues. Let \\(A\\) be its adjacency matrix and \\(P=A/k\\) its discriminant. Does every vertex \\(x\\in V\\) have full eigenvalue support, that is, does \\(\\Theta_P(e_x)=\\sigma(P)\\) hold for every \\(x\\in V\\)?",
+      "title": "Eigenvalue support in regular graphs with four distinct eigenvalues"
+    },
+    "zh": {
+      "contribution": "形式化目标以自然数给出有限图的顶点数，用在指定顶点处坐标非零的特征向量表达特征值支撑。目标保留原题允许的不连通图，并要求每个顶点都有满支撑。",
+      "credit": "Sho Kubota、Hiroto Sekido、Harunobu Yata 和 Kiyoto Yoshino 在二〇二六年二月三日第二版的第十三页提出问题四点八。对于连通情形，论文第五节所引的游走正则性来自 E. R. van Dam 关于四特征值正则图的论文第三节。",
+      "motivation": "特征值支撑刻画从单个顶点能够看到图谱的哪些部分。论文利用满支撑，把完美态转移给出的逐顶点谱条件推广到整个判别矩阵的谱。原题询问这一性质在恰有四个不同邻接特征值的正则图上是否普遍成立。",
+      "statement": "设 \\(\\Gamma=(V,E)\\) 是一个有限简单无向 \\(k\\) 正则图，且恰有四个不同的邻接特征值。记 \\(A\\) 为其邻接矩阵，\\(P=A/k\\) 为其判别矩阵。每个顶点 \\(x\\in V\\) 是否都有满特征值支撑，即对所有 \\(x\\in V\\) 是否均有 \\(\\Theta_P(e_x)=\\sigma(P)\\)？",
+      "title": "恰有四个不同特征值的正则图的顶点特征值支撑"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215747-8A2B-EigenvalueSupportInRegularGraphsWithFourEigenvalues",
+  "review_scope": {
+    "boundary_cases": "The empty graph has no nonzero eigenvectors, and a degree-zero graph with vertices has only the zero adjacency eigenvalue. A finite undirected regular graph of positive degree can have several components or repeated eigenvalues, both covered here. The four-eigenvalue hypothesis entails the positivity used to normalize.",
+    "correspondence": {
+      "conclusion": "For every vertex, the set of discriminant eigenvalues with nonzero projection of its coordinate unit vector must equal the distinct discriminant spectrum. The Lean target records the affirmative universal proposition asked about by the source.",
+      "correspondence": "For a real symmetric matrix, its eigenvalues and eigenspaces over the complex numbers come from the corresponding real data. Orthogonal projection of a coordinate vector onto an eigenspace is nonzero exactly when there is an eigenvector in that eigenspace whose coordinate at the vertex is nonzero. These facts identify the source support with the set in the target.",
+      "definitions": "Section Two defines finite simple undirected graphs and their adjacency matrix. Lemma Two dot Two identifies the discriminant of a positive-degree regular graph as adjacency divided by the degree. Pages three and four define orthogonal eigenprojections, coordinate unit vectors, the distinct spectrum, and eigenvalue support.",
+      "hypotheses": "The hypotheses are finite simplicity and undirectedness, regularity of a common degree, and exactly four distinct adjacency eigenvalues. The degree is positive in every such graph. The graph may be disconnected, and eigenvalue multiplicities are unrestricted.",
+      "reviewer": "site-review-tKontoeg356OH47JoyTZXwshkOOfIKDJ89ErLo3KFxI",
+      "scope": "This is the full written scope of Question Four dot Eight and it includes disconnected graphs. Lemma Four dot Six and Corollary Four dot Seven establish support under their stated extra assumptions. Question Six dot Four concerns existence of perfect Grover state transfer for a connected graph with a prescribed spectrum.",
+      "source_statement": "Question Four dot Eight on page thirteen of arXiv version two asks whether the discriminant eigenvalue support of the coordinate vector at every vertex is its whole distinct spectrum when a regular graph has four distinct adjacency eigenvalues. The preceding sentence on page twelve asks about dropping the graph assumptions used in Lemma Four dot Six."
+    },
+    "dependencies": "The target imports Mathlib for finite simple graphs, real matrices and distinct set cardinality. Its interpretation uses regular discriminant normalization and the real symmetric spectral theorem. No theorem for perfect state transfer or for walk regularity is required to identify the proposition.",
+    "domains": "An arbitrary finite vertex set can be relabelled as the standard finite type of its cardinality. A simple graph supplies a symmetric and loop-free adjacency relation, decidable on the finite type. The adjacency, discriminant, and coordinate vector spaces use real scalars in the target.",
+    "nonvacuity": "The six-cycle is a finite simple undirected graph of degree two with four distinct adjacency eigenvalues. It supplies an instance of the hypotheses and has vertices to which the universal conclusion applies.",
+    "preparer": "site-publication-2c0d5aa238e93b127c14ae567ff91d067c8f2f2b",
+    "reviewer": "site-review-tKontoeg356OH47JoyTZXwshkOOfIKDJ89ErLo3KFxI",
+    "source_sha256": "31adee62a4ef2bae5598b28cc87b9223231b5b1c7187dadd49fa8e80ffc73c6a",
+    "target_digest": "1ac0c59141fb66339d939268a078713c12e0d437e39fd077b0c05c9e01302425"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sho Kubota",
+      "Hiroto Sekido",
+      "Harunobu Yata",
+      "Kiyoto Yoshino"
+    ],
+    "locator": "Question Four dot Eight on page thirteen in version two of Strongly regular and strongly walk-regular graphs that admit perfect state transfer.",
+    "path": "README.md",
+    "prior_credit": "Kubota, Sekido, Yata, and Yoshino posed the question. The walk regularity used for the connected case comes from Section Three of E. R. van Dam's Regular graphs with four eigenvalues, as cited in Section Five of their paper.",
+    "revision": "2c0d5aa238e93b127c14ae567ff91d067c8f2f2b",
+    "sha256": "31adee62a4ef2bae5598b28cc87b9223231b5b1c7187dadd49fa8e80ffc73c6a"
+  },
+  "source_digest": "31adee62a4ef2bae5598b28cc87b9223231b5b1c7187dadd49fa8e80ffc73c6a",
+  "sources": {
+    "README.md": {
+      "sha256": "31adee62a4ef2bae5598b28cc87b9223231b5b1c7187dadd49fa8e80ffc73c6a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    let A := G.adjMatrix ℝ\n    let P : Matrix (Fin n) (Fin n) ℝ := (k : ℝ)⁻¹ • A\n    let isEigenvector (M : Matrix (Fin n) (Fin n) ℝ)\n        (eigenvalue : ℝ) (vector : Fin n → ℝ) : Prop :=\n      vector ≠ 0 ∧ M.mulVec vector = eigenvalue • vector\n    let eigenvalues (M : Matrix (Fin n) (Fin n) ℝ) : Set ℝ :=\n      {eigenvalue | ∃ vector : Fin n → ℝ, isEigenvector M eigenvalue vector}\n    0 < k → G.IsRegularOfDegree k → (eigenvalues A).ncard = 4 →\n      ∀ x : Fin n,\n        {eigenvalue : ℝ | ∃ vector : Fin n → ℝ,\n          isEigenvector P eigenvalue vector ∧ vector x ≠ 0} = eigenvalues P\n",
+    "state": "preparing",
+    "target_digest": "1ac0c59141fb66339d939268a078713c12e0d437e39fd077b0c05c9e01302425"
+  },
+  "target_id": "proposition"
+}

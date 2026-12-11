@@ -24,6 +24,30 @@
           "value": "本题考察每个顶点能否探测归一化邻接矩阵的全部谱。按原题范围，三环和六环的不交并给出否定答案。连通情形下，游走正则性给出满支撑。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph has no nonzero eigenvectors, and a degree-zero graph with vertices has only the zero adjacency eigenvalue. A finite undirected regular graph of positive degree can have several components or repeated eigenvalues, both covered here. The four-eigenvalue hypothesis entails the positivity used to normalize.",
+        "correspondence": {
+          "conclusion": "For every vertex, the set of discriminant eigenvalues with nonzero projection of its coordinate unit vector must equal the distinct discriminant spectrum. The Lean target records the affirmative universal proposition asked about by the source.",
+          "correspondence": "For a real symmetric matrix, its eigenvalues and eigenspaces over the complex numbers come from the corresponding real data. Orthogonal projection of a coordinate vector onto an eigenspace is nonzero exactly when there is an eigenvector in that eigenspace whose coordinate at the vertex is nonzero. These facts identify the source support with the set in the target.",
+          "definitions": "Section Two defines finite simple undirected graphs and their adjacency matrix. Lemma Two dot Two identifies the discriminant of a positive-degree regular graph as adjacency divided by the degree. Pages three and four define orthogonal eigenprojections, coordinate unit vectors, the distinct spectrum, and eigenvalue support.",
+          "hypotheses": "The hypotheses are finite simplicity and undirectedness, regularity of a common degree, and exactly four distinct adjacency eigenvalues. The degree is positive in every such graph. The graph may be disconnected, and eigenvalue multiplicities are unrestricted.",
+          "reviewer": "site-review-tKontoeg356OH47JoyTZXwshkOOfIKDJ89ErLo3KFxI",
+          "scope": "This is the full written scope of Question Four dot Eight and it includes disconnected graphs. Lemma Four dot Six and Corollary Four dot Seven establish support under their stated extra assumptions. Question Six dot Four concerns existence of perfect Grover state transfer for a connected graph with a prescribed spectrum.",
+          "source_statement": "Question Four dot Eight on page thirteen of arXiv version two asks whether the discriminant eigenvalue support of the coordinate vector at every vertex is its whole distinct spectrum when a regular graph has four distinct adjacency eigenvalues. The preceding sentence on page twelve asks about dropping the graph assumptions used in Lemma Four dot Six."
+        },
+        "dependencies": "The target imports Mathlib for finite simple graphs, real matrices and distinct set cardinality. Its interpretation uses regular discriminant normalization and the real symmetric spectral theorem. No theorem for perfect state transfer or for walk regularity is required to identify the proposition.",
+        "domains": "An arbitrary finite vertex set can be relabelled as the standard finite type of its cardinality. A simple graph supplies a symmetric and loop-free adjacency relation, decidable on the finite type. The adjacency, discriminant, and coordinate vector spaces use real scalars in the target.",
+        "evidence": {
+          "audit_sha256": "62f485f019067492575b1c60695125f089331358efb8cc978fcb8c57e19a4fea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1aceea39f3701844cf7f9b012d267cbe0eafc5d1783be9c3b294e3255f7275eb"
+        },
+        "nonvacuity": "The six-cycle is a finite simple undirected graph of degree two with four distinct adjacency eigenvalues. It supplies an instance of the hypotheses and has vertices to which the universal conclusion applies.",
+        "preparer": "site-publication-2c0d5aa238e93b127c14ae567ff91d067c8f2f2b",
+        "reviewer": "site-review-tKontoeg356OH47JoyTZXwshkOOfIKDJ89ErLo3KFxI",
+        "source_sha256": "31adee62a4ef2bae5598b28cc87b9223231b5b1c7187dadd49fa8e80ffc73c6a",
+        "target_digest": "1ac0c59141fb66339d939268a078713c12e0d437e39fd077b0c05c9e01302425"
+      },
       "source": {
         "authors": [
           "Sho Kubota",
@@ -37,7 +61,7 @@
         "revision": "2c0d5aa238e93b127c14ae567ff91d067c8f2f2b",
         "sha256": "31adee62a4ef2bae5598b28cc87b9223231b5b1c7187dadd49fa8e80ffc73c6a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1ac0c59141fb66339d939268a078713c12e0d437e39fd077b0c05c9e01302425"
     }
   }

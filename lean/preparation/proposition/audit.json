@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The finite type includes zero vertices, where no nonzero eigenvector exists. It also permits graphs with arbitrarily many components.",
+      "clause": "finite-simple-undirected-graph",
+      "conclusion": "The universal conclusion applies on every finite simple undirected graph meeting the two mathematical graph and spectrum hypotheses.",
+      "definitions": "A simple graph in Mathlib uses a symmetric and irreflexive adjacency relation, matching unordered edges between different vertices in the paper.",
+      "dependencies": "Relabelling by the cardinality of the vertex set preserves adjacency, the distinct spectrum and coordinates of the permuted eigenvectors.",
+      "hypotheses": "The type carries the finite, undirected and simple graph conventions, with regularity and spectral cardinality checked by explicit later hypotheses.",
+      "nonvacuity": "A six-cycle on six vertices is one graph in the quantified family and its degree and spectrum satisfy the additional hypotheses.",
+      "quantifiers": "The graph is arbitrary: the target quantifies over every vertex count, regular degree candidate and simple graph on the resulting finite type.",
+      "scope_and_credit": "The graph convention is the first paragraph of the preliminaries on page three of Kubota, Sekido, Yata, and Yoshino’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero leads to a zero adjacency matrix, whose spectrum is empty in dimension zero and otherwise consists solely of zero.",
+      "clause": "positive-regular-degree",
+      "conclusion": "The support assertion is conditional on positive degree and regularity and applies whenever the four distinct adjacency eigenvalues are present.",
+      "definitions": "Regularity of degree k requires the degree of each vertex to equal k, so the same inverse degree normalizes the whole adjacency matrix.",
+      "dependencies": "The simple adjacency relation and the finite vertex domain give the ordinary natural vertex degree used by the regularity predicate.",
+      "hypotheses": "Both positive degree and regularity are explicit. Regularity with degree zero would make the adjacency matrix zero and cannot meet the spectral hypothesis.",
+      "nonvacuity": "The six-cycle has positive degree two at every vertex and is an instance with four distinct adjacency eigenvalues.",
+      "quantifiers": "The natural degree is quantified with the graph and the same degree applies at every vertex, including vertices in different components.",
+      "scope_and_credit": "The regularity hypothesis is in Question Four dot Eight. Lemma Two dot Two supplies the normalization, and positivity follows from the spectral hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graphs with more than one component give block diagonal matrices and each block is normalized by the same positive regular degree.",
+      "clause": "adjacency-and-discriminant",
+      "conclusion": "The adjacency matrix supplies the four-eigenvalue hypothesis and the normalized discriminant supplies both sets in the support assertion.",
+      "definitions": "The first matrix is the real zero-one adjacency matrix, and multiplying it by the reciprocal of the degree defines the discriminant.",
+      "dependencies": "The normalization follows from the definition of the discriminant via the boundary and reversal matrices and from Lemma Two dot Two.",
+      "hypotheses": "Finite simplicity and undirectedness give a real symmetric adjacency matrix, and positive regular degree makes the scalar normalization well-defined.",
+      "nonvacuity": "For a six-cycle, the discriminant is obtained by multiplying adjacency by one half, with four distinct eigenvalues as required.",
+      "quantifiers": "For each graph and its common degree, both matrices are fixed before any eigenvalue or vertex of interest is chosen.",
+      "scope_and_credit": "The adjacency and discriminant are the paper’s matrices on page three. Working over the reals preserves the spectral data of these symmetric matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated occurrences of the degree eigenvalue across components contribute one scalar. Empty dimensions and zero adjacency cannot meet the count.",
+      "clause": "distinct-adjacency-eigenvalues",
+      "conclusion": "The hypothesis allows any spectrum of four distinct adjacency eigenvalues. Positive scaling then gives the corresponding discriminant eigenvalues.",
+      "definitions": "Matrix action on a nonzero vector must equal the vector multiplied by the scalar. Set cardinality counts the distinct real eigenvalues.",
+      "dependencies": "Finite-dimensional real symmetry gives a finite real spectrum, with the same distinct eigenvalues as for the complex matrix in the paper.",
+      "hypotheses": "Exactly four distinct eigenvalues of adjacency are required. The regular degree is one of them via the nonzero constant vector on the nonempty graph.",
+      "nonvacuity": "The adjacency spectrum of the six-cycle contains two, one, minus one and minus two as its four distinct values.",
+      "quantifiers": "The spectrum includes a scalar precisely when some nonzero vector witnesses its eigenvalue equation. The cardinality test is on this set of scalars.",
+      "scope_and_credit": "Question Four dot Eight names the degree and three additional distinct eigenvalues. Page four explains the distinction between a distinct spectrum and multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence applies to any dimension of eigenspace. An eigenvalue carried only by another connected component has zero projection at the chosen vertex.",
+      "clause": "vertex-eigenvalue-support",
+      "conclusion": "A nonzero projection yields an eigenvector with nonzero coordinate by taking the projection itself. Conversely an eigenvector with nonzero coordinate has nonzero inner product with the projection.",
+      "definitions": "The coordinate at the vertex is the inner product with its coordinate unit vector. Over the reals, the squared norm of the projected unit vector is its coordinate there.",
+      "dependencies": "This correspondence uses the orthogonal projection property and the finite-dimensional real symmetric spectral theorem, with nonzero coordinates interpreted in the usual basis.",
+      "hypotheses": "The matrix is real symmetric, so its real eigenspaces complexify to the source eigenspaces and their orthogonal projections agree on real coordinate vectors.",
+      "nonvacuity": "The constant nonzero eigenvector of the positive-degree regular discriminant witnesses support of eigenvalue one at every vertex of a qualifying graph.",
+      "quantifiers": "For each vertex and candidate eigenvalue, membership in support is witnessed by the existence of one eigenvector with nonzero coordinate there.",
+      "scope_and_credit": "The eigenprojections are defined across pages three and four. Section Two, subsection Two defines the coordinate unit vector, distinct spectrum and support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Neither connectedness nor perfect state transfer is assumed. In a disconnected graph the relevant spectral witness can vanish on the component of a vertex.",
+      "clause": "full-support-at-every-vertex",
+      "conclusion": "The target states the affirmative universal equality. A qualifying graph with a vertex missing one discriminant eigenvalue witnesses its negation.",
+      "definitions": "The left side is the vertex support and the right side is the full set of discriminant eigenvalues, both using the same matrix.",
+      "dependencies": "Support is automatically contained in the full spectrum by its eigenvector witness. The full-spectrum inclusion in support is the mathematical demand at each vertex.",
+      "hypotheses": "The conditional scope consists of finite simple undirected regular graphs with four distinct adjacency eigenvalues and the degree positivity entailed by these conditions.",
+      "nonvacuity": "The six-cycle provides an admissible graph. The triangle and six-cycle disjoint union also meets the premises and a triangle vertex misses eigenvalue one half.",
+      "quantifiers": "Every vertex is quantified after the graph hypotheses. Equality asks that each discriminant eigenvalue be supported at each such vertex.",
+      "scope_and_credit": "These are the quantifiers of the four authors’ Question Four dot Eight, page thirteen. The earlier conditional support results do not carry the full written scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1aceea39f3701844cf7f9b012d267cbe0eafc5d1783be9c3b294e3255f7275eb",
+  "repository": "lean4human/L4H-20261211-215747-8A2B-EigenvalueSupportInRegularGraphsWithFourEigenvalues",
+  "reviewer_operation": "site-review-tKontoeg356OH47JoyTZXwshkOOfIKDJ89ErLo3KFxI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete question is the sentence pair headed Question Four dot Eight on page thirteen of the February third, twenty twenty-six revision. The definitions of finite simple undirected graphs, adjacency, discriminant, coordinate unit vectors, distinct spectrum and eigenvalue support come from pages three and four. The six anchored clauses cover the graph domain, positive regular degree, both matrices, the full distinct adjacency spectrum hypothesis, the projection definition, and equality at every vertex. The degree eigenvalue is forced by regularity on a nonempty vertex set. The four-eigenvalue premise excludes degree zero and the zero-dimensional case. All graphs described by the printed question, including disconnected ones, are covered up to relabelling. The eigenvector formulation of support is equivalent to the paper’s orthogonal projection formulation for these matrices.",
+  "source_digest": "31adee62a4ef2bae5598b28cc87b9223231b5b1c7187dadd49fa8e80ffc73c6a",
+  "target_id": "proposition"
+}
